@@ -102,7 +102,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           repository: void-linux/void-packages
-          ref: 61ddd648754ac14afd917c9fbb65f7900e128df0
+          ref: master
           path: void-packages
           persist-credentials: false
 
