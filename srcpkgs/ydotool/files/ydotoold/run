@@ -1,0 +1,14 @@
+#!/bin/sh
+set -eu
+exec 2>&1
+
+[ ! -r ./conf ] || . ./conf
+
+# Keep the socket private from bind() until ydotoold sets its final permissions.
+umask 077
+install -d -m 0755 /run/ydotoold
+set -- --socket-path=/run/ydotoold/socket --socket-perm=0600
+if [ -n "${YDOTOOL_SOCKET_OWNER:-}" ]; then
+	set -- "$@" "--socket-own=$YDOTOOL_SOCKET_OWNER"
+fi
+exec /usr/bin/ydotoold "$@"

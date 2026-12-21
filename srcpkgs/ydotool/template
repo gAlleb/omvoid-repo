@@ -1,0 +1,39 @@
+# Template file for 'ydotool'
+# Based on https://github.com/voidlinuxcn/void-packages/tree/main/srcpkgs/ydotool
+pkgname=ydotool
+version=1.0.4
+revision=3
+build_style=cmake
+hostmakedepends="pkg-config scdoc"
+short_desc="Simulate keyboard and mouse input through Linux uinput"
+maintainer="Stefan <s@omfm.ru>"
+license="AGPL-3.0-or-later"
+homepage="https://github.com/ReimuNotMoe/ydotool"
+changelog="https://github.com/ReimuNotMoe/ydotool/releases"
+distfiles="https://codeload.github.com/ReimuNotMoe/ydotool/tar.gz/refs/tags/v${version}>${pkgname}-${version}.tar.gz"
+checksum=ba075a43aa6ead51940e892ecffa4d0b8b40c241e4e2bc4bd9bd26b61fde23bd
+conf_files="/etc/sv/ydotoold/conf"
+
+pre_configure() {
+	# Release archives lack Git metadata. Daemon/ only installs a systemd unit.
+	vsed -i "s|^execute_process(COMMAND git describe.*|set(RC_GIT_VER 0)\nset(GIT_VERSION \"${version}\")|" CMakeLists.txt
+	vsed -i '/^add_subdirectory(Daemon)$/d' CMakeLists.txt
+}
+
+do_check() {
+	# These commands work in the build root without access to /dev/uinput.
+	./build/ydotool --help >/dev/null
+	[ "$(./build/ydotoold --version)" = "$version" ]
+}
+
+post_install() {
+	vlicense LICENSE
+	vsv ydotoold
+
+	# Ship the corresponding source and build instructions with the binaries.
+	local source_dir=usr/share/ydotool/source
+	vinstall "$XBPS_SRCDISTDIR/$pkgname-$version/$pkgname-$version.tar.gz" 644 "$source_dir"
+	vinstall "$FILESDIR/../template" 644 "$source_dir"
+	vinstall "$FILESDIR/ydotoold/run" 755 "$source_dir/files/ydotoold"
+	vinstall "$FILESDIR/ydotoold/conf" 644 "$source_dir/files/ydotoold"
+}

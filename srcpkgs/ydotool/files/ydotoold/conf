@@ -1,0 +1,3 @@
+# Only root can use the socket by default. To allow one account to control
+# input, set its numeric UID:GID below and restart the service.
+# YDOTOOL_SOCKET_OWNER=1000:1000
