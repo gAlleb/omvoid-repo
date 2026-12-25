@@ -1,6 +1,6 @@
 # Template file for 'botui'
 pkgname=botui
-version=0.1.35
+version=0.1.36
 revision=1
 build_style=cargo
 make_build_args="-p botui"
@@ -13,7 +13,7 @@ license="GPL-3.0-or-later"
 homepage="https://github.com/gAlleb/botui"
 changelog="https://github.com/gAlleb/botui/releases"
 distfiles="https://codeload.github.com/gAlleb/botui/tar.gz/refs/tags/v${version}>${pkgname}-${version}.tar.gz"
-checksum=07028258c9501803f7c259b6716a2c3f237e95de53741b907cfad0964b514b87
+checksum=e069fb39f902c534492606b3c17f2f86326501abf204915d5568ebd031091396
 
 post_extract() {
 	# The navigation-test fix is already upstream starting with 0.1.9.
